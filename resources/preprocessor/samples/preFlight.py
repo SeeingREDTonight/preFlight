@@ -213,12 +213,14 @@ class Settings:
     bridge_infill_overlap: str  # float or percentage
     bridge_infill_perimeter_overlap: str  # float or percentage
     bridge_speed: str  # float
+    bridge_square_corner_velocity: str  # float
     brim_ears_detection_length: str  # float
     brim_ears_max_angle: str  # float
     brim_separation: str  # float
     brim_width: str  # float
     chamber_minimal_temperature: str  # semicolon-separated ints
     chamber_temperature: str  # semicolon-separated ints
+    change_extrusion_role_gcode: str
     color_change_gcode: str
     color_mixing_base_layers: str  # int
     colorprint_heights: str  # semicolon-separated floats
@@ -232,6 +234,7 @@ class Settings:
     custom_parameters_print: str
     custom_parameters_printer: str
     default_acceleration: str  # float
+    default_square_corner_velocity: str  # float
     deretract_speed: str  # semicolon-separated floats
     disable_fan_first_layers: str  # semicolon-separated ints
     dont_slow_down_outer_wall: str  # semicolon-separated bools
@@ -249,6 +252,7 @@ class Settings:
     external_perimeter_extrusion_width: str  # float or percentage
     external_perimeter_overlap: str  # float or percentage
     external_perimeter_speed: str  # float or percentage
+    external_perimeter_square_corner_velocity: str  # float
     external_perimeters_first: str  # bool (0/1)
     extra_loading_move: str  # float
     extra_perimeters: str  # bool (0/1)
@@ -263,6 +267,23 @@ class Settings:
     extrusion_width_percent_of_nozzle: str  # bool (0/1)
     fan_always_on: str  # semicolon-separated bools
     fan_below_layer_time: str  # semicolon-separated ints
+    fan_curve_full_time: str  # semicolon-separated floats
+    fan_curve_shape: str  # semicolon-separated floats
+    fan_curve_speed_0: str  # semicolon-separated ints
+    fan_curve_speed_1: str  # semicolon-separated ints
+    fan_curve_speed_2: str  # semicolon-separated ints
+    fan_curve_speed_3: str  # semicolon-separated ints
+    fan_curve_speed_4: str  # semicolon-separated ints
+    fan_curve_speed_5: str  # semicolon-separated ints
+    fan_curve_start_time: str  # semicolon-separated floats
+    fan_curve_time_0: str  # semicolon-separated floats
+    fan_curve_time_1: str  # semicolon-separated floats
+    fan_curve_time_2: str  # semicolon-separated floats
+    fan_curve_time_3: str  # semicolon-separated floats
+    fan_curve_time_4: str  # semicolon-separated floats
+    fan_curve_time_5: str  # semicolon-separated floats
+    fan_ramp_down_rate: str  # semicolon-separated floats
+    fan_ramp_up_rate: str  # semicolon-separated floats
     fan_spinup_bridge_infill: str  # semicolon-separated bools
     fan_spinup_overhang_perimeter: str  # semicolon-separated bools
     fan_spinup_serpentine_overhang: str  # semicolon-separated bools
@@ -316,6 +337,7 @@ class Settings:
     first_layer_infill_speed: str  # float or percentage
     first_layer_speed: str  # float or percentage
     first_layer_speed_over_raft: str  # float or percentage
+    first_layer_square_corner_velocity: str  # float
     first_layer_temperature: str  # semicolon-separated ints
     first_layer_travel_speed: str  # float or percentage
     first_travel_combine_z: str  # bool (0/1)
@@ -341,6 +363,7 @@ class Settings:
     infill_first: str  # bool (0/1)
     infill_overlap: str  # float or percentage
     infill_speed: str  # float
+    infill_square_corner_velocity: str  # float
     interface_shells: str  # bool (0/1)
     interlock_perimeter_count: str  # int
     interlock_perimeter_overlap: str  # float or percentage
@@ -361,9 +384,13 @@ class Settings:
     ironing_speed: str  # float
     layer_gcode: str
     layer_height: str  # float
+    machine_klipper_limited_corexy: str  # bool (0/1)
     machine_klipper_max_accel: str  # float
     machine_klipper_max_velocity: str  # float
+    machine_klipper_max_x_accel: str  # float
+    machine_klipper_max_y_accel: str  # float
     machine_klipper_minimum_cruise_ratio: str  # float
+    machine_klipper_scale_xy_accel: str  # bool (0/1)
     machine_klipper_square_corner_velocity: str  # float
     machine_max_acceleration_e: str  # semicolon-separated floats
     machine_max_acceleration_extruding: str  # semicolon-separated floats
@@ -451,6 +478,7 @@ class Settings:
     perimeter_extrusion_width: str  # float or percentage
     perimeter_perimeter_overlap: str  # float or percentage
     perimeter_speed: str  # float
+    perimeter_square_corner_velocity: str  # float
     perimeters: str  # int
     post_process: str  # semicolon-separated
     prefer_clockwise_movements: str  # bool (0/1)
@@ -517,7 +545,9 @@ class Settings:
     solid_infill_extruder: str  # int
     solid_infill_extrusion_width: str  # float or percentage
     solid_infill_speed: str  # float or percentage
+    solid_infill_square_corner_velocity: str  # float
     spiral_vase: str  # bool (0/1)
+    square_corner_velocity_accel_divisor: str  # float
     staggered_inner_seams: str  # bool (0/1)
     standby_temperature_delta: str  # int
     start_filament_gcode: str  # semicolon-separated
@@ -576,6 +606,7 @@ class Settings:
     top_infill_extrusion_width: str  # float or percentage
     top_solid_infill_acceleration: str  # float
     top_solid_infill_speed: str  # float or percentage
+    top_solid_infill_square_corner_velocity: str  # float
     top_solid_layers: str  # int
     top_solid_min_thickness: str  # float
     top_surface_flow_reduction: str  # percentage
@@ -587,6 +618,7 @@ class Settings:
     travel_slope: str  # semicolon-separated floats
     travel_speed: str  # float
     travel_speed_z: str  # float
+    travel_square_corner_velocity: str  # float
     use_firmware_retraction: str  # bool (0/1)
     use_relative_e_distances: str  # bool (0/1)
     use_volumetric_e: str  # bool (0/1)
