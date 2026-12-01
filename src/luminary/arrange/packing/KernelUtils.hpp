@@ -52,6 +52,36 @@ bool find_initial_position(Itm &itm, const Vec2crd &sink, const Bed &bed, const 
             }
         }
     }
+    else if constexpr (std::is_convertible_v<Bed, IrregularBed>)
+    {
+        // Same first-item shortcut for custom bed shapes. Without it the first item goes through the
+        // NFP search, which only tries positions along the edge of the free area, so on an empty
+        // bed it lands against the bed edge nearest the sink instead of at the sink itself.
+        if (all_items_range(packing_context).empty())
+        {
+            auto rotations = allowed_rotations(itm);
+            set_rotation(itm, 0.);
+            auto chull = envelope_convex_hull(itm);
+            const IrregularBed &ibed = bed;
+
+            for (double rot : rotations)
+            {
+                auto chullcpy = chull;
+                chullcpy.rotate(rot);
+                Vec2crd d = sink - bounding_box(chullcpy).center();
+                chullcpy.translate(d);
+
+                // Use it only where the whole hull lies inside the bed outline (not in a notch)
+                if (diff(Polygons{chullcpy}, to_polygons(ibed.poly)).empty())
+                {
+                    rotate(itm, rot);
+                    translate(itm, d);
+                    ret = true;
+                    break;
+                }
+            }
+        }
+    }
 
     return ret;
 }
